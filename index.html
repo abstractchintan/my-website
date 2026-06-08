@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dip Pandey — Architect</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #F5F2ED;
+    --ink: #1A1916;
+    --muted: #7A776F;
+    --rule: #D4CFC6;
+    --accent: #2A2420;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 300;
+    font-size: 15px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Layout ── */
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  section {
+    padding: 80px 0;
+    border-top: 1px solid var(--rule);
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  section.visible { opacity: 1; transform: none; }
+
+  /* ── Nav ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(245,242,237,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--rule);
+  }
+  nav .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+  }
+  .nav-name {
+    font-family: var(--serif);
+    font-size: 17px;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+
+  /* ── Hero ── */
+  #hero {
+    padding-top: 140px;
+    padding-bottom: 80px;
+    border-top: none;
+    opacity: 1;
+    transform: none;
+  }
+  .hero-label {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 28px;
+  }
+  .hero-name {
+    font-family: var(--serif);
+    font-size: clamp(52px, 8vw, 88px);
+    font-weight: 300;
+    line-height: 1.0;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin-bottom: 32px;
+  }
+  .hero-name em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--muted);
+  }
+  .hero-statement {
+    max-width: 520px;
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--ink);
+    font-family: var(--serif);
+    font-weight: 400;
+    margin-bottom: 48px;
+  }
+  .hero-meta {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+  .hero-meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .hero-meta-label {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .hero-meta-value {
+    font-size: 13px;
+    color: var(--ink);
+  }
+
+  /* ── Section labels ── */
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 40px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  /* ── About ── */
+  .about-body {
+    font-family: var(--serif);
+    font-size: 20px;
+    line-height: 1.7;
+    font-weight: 400;
+    max-width: 620px;
+    margin-bottom: 48px;
+  }
+  .about-body p + p { margin-top: 1.2em; }
+
+  .interests {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 40px;
+  }
+  .interest-tag {
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    border: 1px solid var(--rule);
+    padding: 5px 14px;
+    border-radius: 2px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .interest-tag:hover { border-color: var(--ink); color: var(--ink); }
+
+  .affiliation {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+  .affiliation strong { color: var(--ink); font-weight: 400; }
+
+  /* ── Timeline (Work & Education) ── */
+  .timeline { display: flex; flex-direction: column; gap: 0; }
+
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 24px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: start;
+  }
+  .timeline-item:last-child { border-bottom: none; }
+
+  .timeline-date {
+    font-size: 12px;
+    color: var(--muted);
+    padding-top: 3px;
+    line-height: 1.5;
+  }
+
+  .timeline-content {}
+  .timeline-role {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.3;
+    margin-bottom: 4px;
+  }
+  .timeline-org {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .timeline-note {
+    font-size: 13px;
+    color: var(--muted);
+    font-style: italic;
+  }
+  .timeline-badge {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: var(--ink);
+    color: var(--bg);
+    padding: 2px 8px;
+    border-radius: 2px;
+    margin-bottom: 8px;
+  }
+  .timeline-badge.academic { background: transparent; color: var(--muted); border: 1px solid var(--rule); }
+
+  /* ── Project highlight ── */
+  .project-highlight {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 32px 36px;
+    border-radius: 2px;
+    margin: 32px 0 0;
+  }
+  .project-highlight .ph-label {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(245,242,237,0.45);
+    margin-bottom: 10px;
+  }
+  .project-highlight .ph-title {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 1.3;
+    margin-bottom: 8px;
+  }
+  .project-highlight .ph-sub {
+    font-size: 13px;
+    color: rgba(245,242,237,0.6);
+  }
+
+  /* ── Teaching ── */
+  .teaching-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 40px;
+  }
+  .teaching-cell {
+    background: var(--bg);
+    padding: 20px 24px;
+  }
+  .teaching-cell-label {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .teaching-cell-courses {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--ink);
+  }
+
+  /* ── Contact ── */
+  #contact { padding-bottom: 120px; }
+  .contact-statement {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 300;
+    line-height: 1.4;
+    max-width: 500px;
+    margin-bottom: 48px;
+    font-style: italic;
+  }
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .contact-link-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--rule);
+    text-decoration: none;
+    color: var(--ink);
+    transition: padding-left 0.2s;
+  }
+  .contact-link-row:hover { padding-left: 8px; }
+  .contact-link-label {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .contact-link-value {
+    font-family: var(--serif);
+    font-size: 17px;
+    font-weight: 400;
+  }
+  .contact-link-arrow { color: var(--muted); font-size: 18px; }
+
+  /* ── Footer ── */
+  footer {
+    border-top: 1px solid var(--rule);
+    padding: 28px 0;
+  }
+  footer .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-text {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.03em;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 600px) {
+    .container { padding: 0 20px; }
+    .timeline-item { grid-template-columns: 1fr; gap: 4px; }
+    .timeline-date { font-size: 11px; }
+    .teaching-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .hero-meta { gap: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav>
+  <div class="container">
+    <a href="#hero" class="nav-name">Dip Pandey</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#teaching">Teaching</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section id="hero">
+  <div class="container">
+    <p class="hero-label">Architect · Educator · Kathmandu</p>
+    <h1 class="hero-name">Dip<br><em>Pandey</em></h1>
+    <p class="hero-statement">Architecture, at its best, cultivates thoughtfulness — in the people who inhabit it, and in those who make it. My work moves between practice and the academy without settling in either.</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Position</span>
+        <span class="hero-meta-value">Assistant Professor, Pulchowk Campus, TU</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Practice</span>
+        <span class="hero-meta-value">Practicing Architect since 2010</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Based in</span>
+        <span class="hero-meta-value">Kathmandu, Nepal</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about">
+  <div class="container">
+    <p class="section-label">About</p>
+    <div class="about-body">
+      <p>Architecture, at its best, cultivates thoughtfulness — in the people who inhabit it, and in those who make it. That belief drives everything: the buildings, the research, the teaching.</p>
+      <p>My work moves between practice and the academy without settling in either. Buildings are arguments. Research is a form of design. The classroom is where both get tested. Across all of it — cities, materials, histories, climates, cultures — the question is always the same: what should this be, and why?</p>
+    </div>
+    <div class="interests">
+      <span class="interest-tag">vernacular architecture</span>
+      <span class="interest-tag">sustainable design</span>
+      <span class="interest-tag">history &amp; theory</span>
+      <span class="interest-tag">urban culture</span>
+      <span class="interest-tag">material culture</span>
+      <span class="interest-tag">climate adaptation</span>
+      <span class="interest-tag">pedagogical space</span>
+      <span class="interest-tag">Himalayan built heritage</span>
+    </div>
+    <p class="affiliation">
+      <strong>Assistant Professor (Permanent)</strong> — Pulchowk Campus, Institute of Engineering, Tribhuvan University<br>
+      <strong>Member, Architecture Subject Committee</strong> — School of Engineering, Kathmandu University<br>
+      <strong>M.Sc. Energy for Sustainable Social Development</strong> — IOE, Tribhuvan University
+    </p>
+  </div>
+</section>
+
+<!-- Work -->
+<section id="work">
+  <div class="container">
+    <p class="section-label">Practice</p>
+
+    <div class="project-highlight">
+      <p class="ph-label">Major project</p>
+      <p class="ph-title">Consulate &amp; Chancery Building<br>Embassy of Switzerland, Nepal</p>
+      <p class="ph-sub">Assistant Architect · Himalayan Consulting Architects and Engineers · Ekantakuna, Lalitpur</p>
+    </div>
+
+    <div class="timeline" style="margin-top: 40px;">
+      <div class="timeline-item">
+        <span class="timeline-date">2010 – present</span>
+        <div class="timeline-content">
+          <span class="timeline-badge">Practice</span>
+          <p class="timeline-role">Practicing Architect</p>
+          <p class="timeline-org">Freelance &amp; in collaboration with consultants</p>
+          <p class="timeline-note">Residences · Office buildings · Restaurant interiors · Landscape</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <span class="timeline-date">Apr 2015 – Jul 2017</span>
+        <div class="timeline-content">
+          <span class="timeline-badge">Practice</span>
+          <p class="timeline-role">Assistant &amp; Supervising Architect</p>
+          <p class="timeline-org">Himalayan Consulting Architects and Engineers</p>
+          <p class="timeline-note">Construction of Provisional Chancery &amp; Consulate, Embassy of Switzerland</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <span class="timeline-date">Nov 2013 – Jul 2017</span>
+        <div class="timeline-content">
+          <span class="timeline-badge">Practice</span>
+          <p class="timeline-role">Architect</p>
+          <p class="timeline-org">Himalayan Consulting Architects and Engineers</p>
+          <p class="timeline-note">With Architect Kai Weise and Engineer Gopal Adhikari</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <span class="timeline-date">Sep 2013</span>
+        <div class="timeline-content">
+          <span class="timeline-badge">Research</span>
+          <p class="timeline-role">Documentation of Vernacular Buddhist Houses in Himalayas</p>
+          <p class="timeline-org">University of Technology Berlin (TU-B), Germany</p>
+          <p class="timeline-note">With M.Sc. Arch Daniel R. Becker</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Teaching -->
+<section id="teaching">
+  <div class="container">
+    <p class="section-label">Teaching</p>
+
+    <div class="teaching-grid">
+      <div class="teaching-cell">
+        <p class="teaching-cell-label">Pulchowk Campus, TU</p>
+        <p class="teaching-cell-courses">Introduction to Architecture<br>Design Studio<br>Thesis Supervision<br>Internship Supervision</p>
+      </div>
+      <div class="teaching-cell">
+        <p class="teaching-cell-label">Kathmandu University</p>
+        <p class="teaching-cell-courses">History of Architecture<br>Design Studio<br>Seminar &amp; Directed Studies<br>Thesis Supervision</p>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <span class="timeline-date">Jun 2025 – present</span>
+        <div class="timeline-content">
+          <span class="timeline-badge academic">Academic</span>
+          <p class="timeline-role">Assistant Professor (Permanent)</p>
+          <p class="timeline-org">Pulchowk Campus, Institute of Engineering, Tribhuvan University</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <span class="timeline-date">Sep 2024 – Jun 2025</span>
+        <div class="timeline-content">
+          <span class="timeline-badge academic">Academic</span>
+          <p class="timeline-role">Lecturer (Full-time)</p>
+          <p class="timeline-org">Department of Architecture, School of Engineering, Kathmandu University</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <span class="timeline-date">Aug 2023 – May 2024</span>
+        <div class="timeline-content">
+          <span class="timeline-badge academic">Academic</span>
+          <p class="timeline-role">Visiting Faculty</p>
+          <p class="timeline-org">Department of Architecture, School of Engineering, Kathmandu University</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <span class="timeline-date">Nov 2021 – May 2023</span>
+        <div class="timeline-content">
+          <span class="timeline-badge academic">Academic</span>
+          <p class="timeline-role">Assistant Professor</p>
+          <p class="timeline-org">Chitwan Engineering Campus, Institute of Engineering, Tribhuvan University</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <span class="timeline-date">Apr 2018 – Mar 2021</span>
+        <div class="timeline-content">
+          <span class="timeline-badge academic">Academic</span>
+          <p class="timeline-role">Part-time Lecturer</p>
+          <p class="timeline-org">Thapathali Engineering Campus, Institute of Engineering, Tribhuvan University</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <span class="timeline-date">May 2011 – Mar 2013</span>
+        <div class="timeline-content">
+          <span class="timeline-badge academic">Academic</span>
+          <p class="timeline-role">Full-time Lecturer</p>
+          <p class="timeline-org">Department of Architecture, Kathmandu Engineering College, IOE, TU</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Education -->
+<section id="education">
+  <div class="container">
+    <p class="section-label">Education</p>
+    <div class="timeline">
+      <div class="timeline-item">
+        <span class="timeline-date">Apr 2017 – Nov 2019</span>
+        <div class="timeline-content">
+          <p class="timeline-role">M.Sc. Energy for Sustainable Social Development</p>
+          <p class="timeline-org">Department of Architecture, Institute of Engineering, Tribhuvan University</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <span class="timeline-date">Nov 2004 – Mar 2010</span>
+        <div class="timeline-content">
+          <p class="timeline-role">B.Arch. — Bachelor of Architecture</p>
+          <p class="timeline-org">Department of Architecture, Institute of Engineering, Tribhuvan University</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+  <div class="container">
+    <p class="section-label">Contact</p>
+    <p class="contact-statement">Open to collaboration, research partnerships, and teaching opportunities.</p>
+    <div class="contact-links">
+      <a class="contact-link-row" href="mailto:abstractchintan@gmail.com">
+        <span class="contact-link-label">Email (personal)</span>
+        <span class="contact-link-value">abstractchintan@gmail.com</span>
+        <span class="contact-link-arrow">→</span>
+      </a>
+      <a class="contact-link-row" href="mailto:dip.pandey@pcampus.edu.com">
+        <span class="contact-link-label">Email (institution)</span>
+        <span class="contact-link-value">dip.pandey@pcampus.edu.com</span>
+        <span class="contact-link-arrow">→</span>
+      </a>
+      <div class="contact-link-row" style="cursor: default;">
+        <span class="contact-link-label">Location</span>
+        <span class="contact-link-value">Kathmandu, Nepal</span>
+        <span class="contact-link-arrow" style="opacity:0">→</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <span class="footer-text">Dip Pandey · Architect · Kathmandu</span>
+    <span class="footer-text">© 2026</span>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('section:not(#hero)').forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
